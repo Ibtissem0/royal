@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ecole Royal - أول مركز تكوين مهني خاص في تيبازة</title>
+
+<!-- SEO Meta -->
+<meta name="description" content="Ecole Royal - أول مركز تكوين مهني خاص في تيبازة، معتمد من الدولة. تكوينات في التجميل، الحلاقة، الماكياج، المانيكور والمزيد.">
+<meta name="keywords" content="Ecole Royal, تكوين مهني, تجميل, حلاقة, تيبازة, الجزائر">
+<meta name="author" content="Ecole Royal">
+
+<!-- Font & Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- Favicon -->
+<link rel="icon" type="image/png" href="logo.png">
+
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Cairo',sans-serif;background:#faf8f2;color:#002147;line-height:1.5;overflow-x:hidden}
+
+/* NAV */
+  nav{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 28px;z-index:999;background:rgba(255,255,255,0.08);backdrop-filter:blur(6px);transition:all .35s}
+  nav.scrolled{background:rgba(0,33,71,.95);box-shadow:0 6px 18px rgba(0,0,0,.2)}
+  .logo img{width:64px}
+  .menu{display:flex;gap:18px;align-items:center}
+  .menu a{text-decoration:none;color:#fff;font-weight:600}
+  .menu a:hover{color:#f5c400}
+  .toggle{display:none;color:#fff;font-size:22px;cursor:pointer}
+
+/* HERO */
+  .hero{height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#fff;padding:0 20px;background:linear-gradient(120deg,#002147,#021d4a,#043c88);background-size:200% 200%;animation:grad 10s ease infinite}
+  @keyframes grad{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  .hero h1{font-size:3rem;color:#f5c400;margin-bottom:10px;letter-spacing:1px}
+  .hero p{font-size:1.15rem;opacity:.95}
+  .hero .cta{margin-top:22px;padding:12px 26px;border-radius:28px;background:#f5c400;border:none;font-weight:700;cursor:pointer}
+  .hero .cta:hover{background:#d4a900;transform:scale(1.03)}
+
+/* CONTAINER */
+  .container{max-width:1100px;margin:48px auto;padding:0 18px}
+
+/* SECTION TITLES */
+  .section-title{color:#002147;font-size:1.4rem;margin:36px 0 18px;text-align:center;position:relative}
+  .section-title::after{content:"";display:block;width:80px;height:3px;background:#f5c400;margin:10px auto 0;border-radius:3px}
+
+/* WHY CHOOSE */
+  .why{background:#fff;padding:28px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.03);margin-top:20px}
+  .why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+  .why-card{padding:18px;border-radius:12px;background:#f8fbff;box-shadow:0 6px 14px rgba(0,0,0,.04);text-align:center}
+  .why-card h3{color:#001f54;margin-bottom:8px}
+
+/* ACCREDITATION */
+  .accreditation h2{color:#002147;font-size:1.6rem;margin-bottom:12px}
+  .accreditation ul{list-style:none;padding-right:0}
+
+/* FORMACTIONS / CARDS */
+  .formations{background:#fff;padding:60px 20px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.04)}
+  .formations h2{font-size:2rem;color:#002147;margin-bottom:28px;text-align:center}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+  .card{position:relative;overflow:hidden;border-radius:16px;box-shadow:0 8px 18px rgba(0,0,0,.08);background:#fff;transition:transform .35s}
+  .card:hover{transform:translateY(-8px)}
+  .card img{width:100%;height:350px;object-fit:cover;display:block}
+  .card p{padding:14px;font-weight:600;color:#002147}
+  .card a button{position:absolute;top:12px;left:12px;background:#f5c400;border:none;padding:8px 16px;border-radius:26px;font-weight:800;cursor:pointer}
+
+/* TESTIMONIALS (AVIS) */
+  .testimonials{margin-top:40px;padding:40px 18px;background:#f6f8fb;border-radius:12px}
+  .testimonials h2{text-align:center;color:#002147;margin-bottom:20px}
+  .test-grid{display:flex;flex-wrap:wrap;gap:18px;justify-content:center}
+  .testimonial{background:#fff;width:280px;border-radius:12px;padding:18px;box-shadow:0 6px 16px rgba(0,0,0,.06);text-align:center;transition:transform .3s}
+  .testimonial:hover{transform:translateY(-6px)}
+  .testimonial .avatar{width:72px;height:72px;border-radius:50%;object-fit:cover;margin:0 auto 10px;display:block}
+  .testimonial h3{color:#001f54;margin:6px 0;font-size:16px}
+  .testimonial p{color:#555;font-size:14px}
+  .stars{color:#d4a017;margin-top:8px;font-size:16px}
+
+/* GALLERY */
+  .gallery{margin-top:40px;padding:40px 18px}
+  .gallery h2{text-align:center;color:#002147;margin-bottom:20px}
+  .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;justify-items:center}
+  .gallery-item{width:100%;max-width:320px;border-radius:12px;overflow:hidden;display:block}
+  .gallery-item img{width:100%;height:350px;object-fit:cover;display:block;transition:transform .35s}
+  .gallery-item img:hover{transform:scale(1.05)}
+
+/* CONTACT & FORM */
+  .contact-box{background:#fff;padding:24px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.04)}
+  .contact-grid{display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start}
+  .contact-info p{color:#444}
+  .contact-form label{display:block;margin:8px 0 6px;font-weight:600}
+  .contact-form input,.contact-form textarea,.contact-form select{width:100%;padding:10px;border-radius:8px;border:1px solid #dfe7f5;font-size:14px}
+  .contact-form button{margin-top:10px;background:#f5c400;border:none;padding:10px 16px;border-radius:10px;font-weight:800;cursor:pointer}
+
+/* FOOTER */
+  footer{background:#001f54;color:#fff;padding:30px 16px;margin-top:40px;text-align:center}
+  footer .socials{margin-top:12px}
+  footer a{color:#fff;margin:0 8px}
+
+/* ANIMATIONS (enter) */
+  .reveal{opacity:0;transform:translateY(20px);transition:all .7s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+/* RESPONSIVE */
+  @media(max-width:1000px){
+    .contact-grid{grid-template-columns:1fr}
+  }
+  @media(max-width:768px){
+    .menu{display:none;position:absolute;top:62px;right:0;background:rgba(0,33,71,.96);width:100%;flex-direction:column;padding:14px 0}
+    .menu.active{display:flex}
+    .toggle{display:block}
+    .hero h1{font-size:2.2rem}
+    .card img{height:300px}
+    .gallery-item img{height:300px}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo" aria-hidden="true"><img src="logo.png" alt="Ecole Royal logo"></div>
+  <div class="menu" role="navigation" aria-label="القائمة الرئيسية">
+    <a href="#home">الرئيسية</a>
+    <a href="#about">من نحن</a>
+    <a href="#why-choose">لماذا تختار Ecole Royal</a>
+    <a href="#accreditation">الاعتماد</a>
+    <a href="#formations">التكوينات</a>
+    <a href="#avis">آراء الطالبات</a>
+    <a href="#gallery">المعرض</a>
+    <a href="#contact">اتصل بنا</a>
+  </div>
+  <div class="toggle" aria-hidden="false"><i class="fa-solid fa-bars"></i></div>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero" role="banner">
+  <h1>ECOLE ROYAL</h1>
+  <p>أول مركز تكوين مهني خاص<br>في ولاية تيبازة<br>معتمد من طرف الدولة</p>
+  <a href="#formations"><button class="cta" aria-label="التسجيل الآن">👩‍🎓 التسجيل الآن</button></a>
+</section>
+
+<!-- ABOUT / Intro -->
+<section id="about" class="container accreditation reveal" tabindex="-1">
+  <h2 style="color: #d4a017;">من نحن</h2>
+  <div>
+    <p>
+      <strong>Ecole Royal</strong> هي مدرسة متخصصة في تعليم فنون الجمال وتقع في ولاية تيبازة – الجزائر.
+      تقدم الأكول تكوينات احترافية في مجالات:
+      تصفيف الشعر، التجميل، العناية بالبشرة، المانكير والبيديكير، صبغ الشعر، فن الأظافر، تركيب الرموش والمكياج.
+    </p>
+    <p style="margin-top:15px;">
+      هدفنا هو تمكين كل متربصة من اكتساب مهارات عصرية وشهادة معتمدة تخولها الدخول إلى عالم الجمال بثقة واحترافية.
+    </p>
+  </div>
+</section>
+
+<!-- WHY CHOOSE (new) -->
+<section id="why-choose" class="container reveal" aria-labelledby="why-title">
+  <h2 id="why-title" class="section-title">لماذا تختار Ecole Royal</h2>
+  <div class="why">
+    <div class="why-grid">
+      <div class="why-card">
+        <h3>مدرّسات محترفات</h3>
+        <p>طاقم ذو خبرة تطبيقية وشهادات في مجال التجميل والحلاقة.</p>
+      </div>
+      <div class="why-card">
+        <h3>شهادات معتمدة</h3>
+        <p>شهادات رسمية تسمح بالاندماج في سوق العمل المحلي والإقليمي.</p>
+      </div>
+      <div class="why-card">
+        <h3>تكوين عملي</h3>
+        <p>ورشات تطبيقية يومية وتجهيزات حديثة لتعلّم مهارات قابلة للاستخدام فوراً.</p>
+      </div>
+      <div class="why-card">
+        <h3>دعم ومتابعة</h3>
+        <p>مرافقة بعد التكوين وفرص توجيه ومساعدة في البحث عن العمل.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACCREDITATION (fixed id, was duplicate) -->
+<section id="accreditation" class="container accreditation reveal" aria-labelledby="acc-title">
+  <h2 id="acc-title" style="color: #d4a017;">اعتماد مؤسسة Royal Ecole للتكوين المهني</h2>
+  <ul>
+    <li><strong>اسم المؤسسة:</strong> Royal Ecole</li>
+    <li><strong>الاسم الكامل:</strong> المؤسسة الخاصة للتكوين المهني Royal Ecole</li>
+    <li><strong>الوضع:</strong> مؤسسة خاصّة ذات طابع مهني تحت إشراف وزارة التكوين والتعليم المهنيين</li>
+    <li><strong>رقم الاعتماد:</strong> 06 ماي 2025</li>
+    <li><strong>الإعتماد والتراخيص:</strong> قرار رقم 20 المؤرخ في 06 ماي 2025 يمنح اعتماد مؤسسة Royal Ecole حسب المرسوم التنفيذي رقم 162-18.</li>
+  </ul>
+
+  <h3 class="section-title" >التخصصات المتاحة في المؤسسة</h3>
+  <div class="specialties">
+    <ul>
+      <li>التجميل Esthétique</li>
+      <li>الماكياج Maquillage</li>
+      <li>مانيكير و بيديكير Manucure et pédicure</li>
+      <li>الحلاقة النسائية Coiffure Femme</li>
+      <li>الحلاقة الرجالية Coiffure Homme</li>
+    </ul>
+  </div>
+
+  <h3 class="section-title">تخصصات مطلوبة</h3>
+  <div class="specialties">
+    <ul>
+      <li>مربية الأطفال Education de jeunes enfants</li>
+      <li>الخياطة Couture</li>
+      <li>تقنيات الإشهار Techniques de Publicité</li>
+      <li>التجارة الدولية Commerce international</li>
+      <li>تسيير المخازن Gestion des stocks</li>
+      <li>أمين مكتب Secrétaire bureautique</li>
+      <li>تسيير الموارد البشرية GRH</li>
+      <li>التسويق Marketing</li>
+    </ul>
+  </div>
+</section>
+
+<!-- FORMATIONS -->
+<section id="formations" class="container formations reveal" aria-labelledby="form-title">
+  <h2 id="form-title">التكوينات الموجودة</h2>
+  <div class="cards">
+    <div class="card">
+      <img src="bg-coloration.jfif" alt="دورة صباغة الشعر" loading="lazy">
+      <a href="index-coloration.html"><button aria-label="التسجيل دورة صباغة الشعر">التسجيل</button></a>
+      <p>دورة صباغة الشعر</p>
+    </div>
+    <div class="card">
+      <img src="bg-h.jpg" alt="دورة الحلاقة الرجالية" loading="lazy">
+      <a href="index-homme.html"><button aria-label="التسجيل دورة الحلاقة الرجالية">التسجيل</button></a>
+      <p>دورة الحلاقة الرجالية</p>
+    </div>
+    <div class="card">
+      <img src="bg-f.jfif" alt="دورة الحلاقة النسائية" loading="lazy">
+      <a href="index-femme.html"><button aria-label="التسجيل دورة الحلاقة النسائية">التسجيل</button></a>
+      <p>دورة الحلاقة النسائية</p>
+    </div>
+    <div class="card">
+      <img src="bg-face.jfif" alt="دورة التجميل" loading="lazy">
+      <a href="index-ethestique.html"><button aria-label="التسجيل دورة التجميل">التسجيل</button></a>
+      <p>دورة التجميل ومستحضرات التجميل</p>
+    </div>
+    <div class="card">
+      <img src="bg-makeup.jpg" alt="دورة الماكياج" loading="lazy">
+      <a href="index-makeup.html"><button aria-label="التسجيل دورة الماكياج">التسجيل</button></a>
+      <p>دورة الماكياج</p>
+    </div>
+    <div class="card">
+      <img src="bg-manicure.jfif" alt="دورة المانكير و بيديكير" loading="lazy">
+      <a href="index-manicure.html"><button aria-label="التسجيل دورة المانكير">التسجيل</button></a>
+      <p>دورة مانيكير و بيديكير</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS / AVIS -->
+<section id="avis" class="testimonials reveal container" aria-labelledby="avis-title">
+  <h2 id="avis-title">آراء الطالبات</h2>
+  <div class="test-grid">
+    <div class="testimonial">
+      <img src="t1.jpg" alt="صورة الطالبة أمل" class="avatar" loading="lazy">
+      <h3>أمل ب.</h3>
+      <p>تجربة رائعة! تعلمت تقنيات جديدة وبسرعة. المدرّسات كانوا ممتازين.</p>
+      <div class="stars">★★★★★</div>
+    </div>
+    <div class="testimonial">
+      <img src="t2.jpg" alt="صورة الطالبة سارة" class="avatar" loading="lazy">
+      <h3>سارة ك.</h3>
+      <p>البيئة كانت مشجعة وورش العمل تطبيقية، نالوا كل الدعم.</p>
+      <div class="stars">★★★★★</div>
+    </div>
+    <div class="testimonial">
+      <img src="t3.jpg" alt="صورة الطالبة ليلى" class="avatar" loading="lazy">
+      <h3>ليلى ر.</h3>
+      <p>المنهج واضح واحترافي، استفدت بزاف خصوصاً في الصبغات المعقدة.</p>
+      <div class="stars">★★★★★</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="gallery reveal container" aria-labelledby="gallery-title">
+  <h2 id="gallery-title">معرض الصور</h2>
+  <div class="gallery-grid">
+    <a class="gallery-item" href="#"><img src="c1.jpg" alt="معرض 1" loading="lazy"></a>
+    <a class="gallery-item" href="#"><img src="c2.jpg" alt="معرض 2" loading="lazy"></a>
+    <a class="gallery-item" href="#"><img src="m3.jfif" alt="معرض 3" loading="lazy"></a>
+    <a class="gallery-item" href="#"><img src="make1.jpg" alt="معرض 4" loading="lazy"></a>
+    <a class="gallery-item" href="#"><img src="f2.jpg" alt="معرض 5" loading="lazy"></a>
+  </div>
+</section>
+
+<!-- CONTACT (with form that opens WhatsApp) -->
+<section id="contact" class="container reveal" style="padding:30px 18px;margin-top:30px" aria-labelledby="contact-title">
+  <h2 id="contact-title" style="text-align:center;margin-bottom:14px">اتصل بنا</h2>
+  <div class="contact-box">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p style="color:#444">للاستفسار وحجوزات الدورات: <strong>+213 66 414 2521</strong> — أو تواصلوا معنا عبر انستغرام وفيسبوك.</p>
+        <p>العنوان: ولاية تيبازة</p>
+        <p>مواعيد العمل: الاثنين - السبت | 09:00 - 18:00</p>
+      </div>
+
+      <div class="contact-form" aria-hidden="false">
+        <form id="contactForm" onsubmit="return sendWhatsAppMessage(event)" autocomplete="on">
+          <label for="name">الاسم الكامل</label>
+          <input id="name" name="name" type="text" required placeholder="مثال: أسماء ب.">
+
+          <label for="phone">رقم الهاتف</label>
+          <input id="phone" name="phone" type="tel" required placeholder="+2136...">
+
+          <label for="course">التكوين المهتمة به</label>
+          <select id="course" name="course" required>
+            <option value="">اختر التكوين...</option>
+            <option value="صباغة الشعر">دورة صباغة الشعر</option>
+            <option value="حلاقة نسائية">دورة الحلاقة النسائية</option>
+            <option value="حلاقة رجالية">دورة الحلاقة الرجالية</option>
+            <option value="تجميل">دورة التجميل</option>
+            <option value="ماكياج">دورة الماكياج</option>
+            <option value="مانيكور">دورة مانيكير و بيديكير</option>
+          </select>
+
+          <label for="message">ملاحظة (اختياري)</label>
+          <textarea id="message" name="message" rows="3" placeholder="أي تفاصيل إضافية..."></textarea>
+
+          <button type="submit" aria-label="إرسال عبر واتساب">إرسال عبر واتساب</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FIXED WHATSAPP BUTTON -->
+<a href="https://wa.me/213664142521?text=السلام%20عليكم%20%F0%9F%91%8B%0A%0Aأريد%20الاستفسار%20عن%20التكوينات%20في%20Ecole%20Royal." 
+   target="_blank" 
+   id="whatsapp-btn" aria-label="تواصل عبر واتساب">
+   <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" />
+</a>
+
+<style>
+  #whatsapp-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    background: #25D366;
+    border-radius: 50%;
+    padding: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease;
+  }
+
+  #whatsapp-btn img {
+    width: 30px;
+    height: 30px;
+  }
+
+  #whatsapp-btn:hover {
+    transform: scale(1.06);
+  }
+
+  @media (max-width: 600px) {
+    #whatsapp-btn {
+      bottom: 15px;
+      right: 15px;
+      padding: 10px;
+    }
+    #whatsapp-btn img {
+      width: 20px;
+      height: 20px;
+    }
+  }
+</style>
+<!-- 📍 MAP SECTION -->
+<section id="map" class="container reveal" style="margin-top:40px; text-align:center;">
+  <h2 style="color:#002147; margin-bottom:15px;">📍 موقعنا على الخريطة</h2>
+  <p style="color:#555; margin-bottom:20px;">
+    يمكنكم زيارتنا في <strong>Ecole Royal - تيبازة، الجزائر</strong>
+  </p>
+
+  <div style="border-radius:12px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,0.15); max-width:100%; height:400px;">
+    <iframe 
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3221.340892595828!2d2.433!3d36.589!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x128f9f2ef46c2a7b%3A0x7f94df5a3d4454c5!2sEcole%20Royal!5e0!3m2!1sar!2sdz!4v1697390000000!5m2!1sar!2sdz" 
+      width="100%" 
+      height="400" 
+      style="border:0;" 
+      allowfullscreen="" 
+      loading="lazy" 
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  <img src="logo.png" alt="Ecole Royal" style="width:70px;margin-bottom:10px">
+  <p>© جميع الحقوق محفوظة 2025 Ecole Royal</p>
+  <div class="socials" style="margin-top:10px">
+    <!-- عدلي هذه الروابط إلى روابط الصفحات الحقيقية تاعكم -->
+    <a href="https://www.facebook.com/share/17cuxfaD2F/?mibextid=wwXIfr" aria-label="صفحة فيسبوك"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://www.instagram.com/ecole_royal_?igsh=MWdpZDRsYzdnMDExOQ==" aria-label="انستغرام"><i class="fab fa-instagram"></i></a>
+    <a href="https://www.tiktok.com/@ecolroyal?_t=ZS-90d0kgcS2Dc&_r=1" aria-label="تيك توك"><i class="fab fa-tiktok"></i></a>
+    <a href="https://maps.app.goo.gl/vWx3rAbcB2Xf9K4z7?g_st=ic" aria-label="الموقع الجغرافي"><i class="fa-solid fa-location-dot"></i></a>
+  </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script>
+  // navbar scroll + menu toggle
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', ()=> nav.classList.toggle('scrolled', window.scrollY > 50));
+  document.querySelector('.toggle').addEventListener('click', ()=> document.querySelector('.menu').classList.toggle('active'));
+
+  // smooth scroll for anchor links (works with updated IDs)
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click', function(e){
+      const target = document.querySelector(this.getAttribute('href'));
+      if(target){
+        e.preventDefault();
+        target.scrollIntoView({behavior:'smooth',block:'start'});
+        // close mobile menu if open
+        const menu = document.querySelector('.menu');
+        if(menu.classList.contains('active')) menu.classList.remove('active');
+      }
+    });
+  });
+
+  // reveal on scroll (IntersectionObserver)
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, {threshold: 0.12});
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // accessibility: focus outline for keyboard users
+  document.addEventListener('keydown', (e)=> {
+    if(e.key === 'Tab') document.body.classList.add('show-focus');
+  });
+
+  // Contact form: send message to WhatsApp with form content
+  function sendWhatsAppMessage(e){
+    e.preventDefault();
+    const name = encodeURIComponent(document.getElementById('name').value.trim());
+    const phone = encodeURIComponent(document.getElementById('phone').value.trim());
+    const course = encodeURIComponent(document.getElementById('course').value);
+    const msg = encodeURIComponent(document.getElementById('message').value.trim());
+
+    // build message (Arabic)
+    let text = `السلام عليكم 👋%0A%0A`;
+    text += `اسمي: ${name}%0A`;
+    text += `رقم الهاتف: ${phone}%0A`;
+    text += `التكوين المهتمة به: ${course}%0A`;
+    if(msg) text += `ملاحظة: ${msg}%0A`;
+    text += `%0Aأرسلت الطلب عبر الموقع.`;
+
+    // number (اضبطي الرقم هنا إذا حبيتي رقم آخر)
+    const number = '213664142521';
+    const waUrl = `https://wa.me/${number}?text=${text}`;
+
+    window.open(waUrl, '_blank');
+    return false;
+  }
+
+  // small enhancement: ensure images with missing files don't break layout (optional)
+  document.querySelectorAll('img').forEach(img=>{
+    img.addEventListener('error', ()=> {
+      // hide broken image gracefully
+      img.style.opacity = 0.01;
+    });
+  });
+</script>
+</body>
+</html>

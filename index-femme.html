@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دورة التجميل ومستحضرات التجميل | Ecole Royal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #f9f6ef, #fffdfa);
+      color: #222;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      padding: 15px 0;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 26px;
+      color: #001f54;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #d4a017;
+      margin: 40px 0 20px;
+      font-size: 28px;
+      position: relative;
+    }
+
+    h2::after {
+      content: "";
+      width: 80px;
+      height: 3px;
+      background: #d4a017;
+      display: block;
+      margin: 10px auto 0;
+      border-radius: 2px;
+    }
+
+    .cards {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      width: 310px;
+      border-radius: 18px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      overflow: hidden;
+      text-align: center;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    }
+
+    .card img {
+      width: 100%;
+      height: 330px;
+      object-fit: cover;
+      transition: 0.5s;
+    }
+
+    .card:hover img {
+      transform: scale(1.05);
+      filter: brightness(1.1);
+    }
+
+    .card p {
+      margin: 15px;
+      font-size: 17px;
+      font-weight: 500;
+    }
+
+    .price {
+      color: #001f54;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #001f54, #003b9b);
+      color: white;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      cursor: pointer;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: linear-gradient(135deg, #123a8a, #001f54);
+      transform: scale(1.05);
+    }
+
+    /* Popup form */
+    .popup {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      animation: fadeInBg 0.4s ease;
+    }
+
+    @keyframes fadeInBg {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    .popup.active {
+      display: flex;
+    }
+
+    .popup-content {
+      background: #fffdf8;
+      padding: 30px;
+      border-radius: 16px;
+      width: 90%;
+      max-width: 400px;
+      position: relative;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      animation: slideUp 0.4s ease;
+    }
+
+    @keyframes slideUp {
+      from {transform: translateY(40px); opacity: 0;}
+      to {transform: translateY(0); opacity: 1;}
+    }
+
+    .popup-content h2 {
+      color: #d4a017;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 12px;
+      left: 18px;
+      background: none;
+      border: none;
+      font-size: 26px;
+      cursor: pointer;
+      color: #333;
+    }
+
+    form label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    form input, form select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+      background: #fff;
+      transition: 0.3s;
+    }
+
+    form input:focus, form select:focus {
+      border-color: #d4a017;
+      outline: none;
+      box-shadow: 0 0 5px rgba(212,160,23,0.3);
+    }
+
+    form button {
+      width: 100%;
+      background: linear-gradient(135deg, #001f54, #003b9b);
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    form button:hover {
+      background: linear-gradient(135deg, #123a8a, #001f54);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #001f54;
+      color: #fff;
+      margin-top: 50px;
+      font-size: 15px;
+    }
+
+    footer span {
+      color: #d4a017;
+      font-weight: bold;
+    }
+
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 22px;
+      }
+      h2 {
+        font-size: 22px;
+      }
+      .card {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Ecole Royal</h1>
+  </header>
+
+  <h2>دورة التجميل ومستحضرات التجميل</h2>
+
+  <div class="cards">
+    <div class="card">
+      <img src="f1.jpg" alt="دورة طويلة">
+      <p>مدة الدورة: 4 أشهر</p>
+      <p class="price">10,000 دج / الشهر</p>
+      <button class="btn" onclick="openForm('4 أشهر')">التسجيل الآن</button>
+    </div>
+
+    <div class="card">
+      <img src="f2.jpg" alt="دورة متوسطة">
+      <p>مدة الدورة: شهر</p>
+      <p class="price">30,000 دج</p>
+      <button class="btn" onclick="openForm('شهر')">التسجيل الآن</button>
+    </div>
+
+    <div class="card">
+      <img src="f3.jpg" alt="دورة قصيرة">
+      <p>مدة الدورة: أسبوع</p>
+      <p class="price">25,000 دج</p>
+      <button class="btn" onclick="openForm('أسبوع')">التسجيل الآن</button>
+    </div>
+  </div>
+
+  <!-- Popup Form -->
+  <div class="popup" id="popup">
+    <div class="popup-content">
+      <button class="close-btn" onclick="closeForm()">×</button>
+      <h2>التسجيل في دورة الحلاقة النسائية</h2>
+      <form id="registerForm">
+        <label>الاسم الكامل:</label>
+        <input type="text" id="name" placeholder="اكتبي اسمك الكامل" required>
+
+        <label>رقم الهاتف:</label>
+        <input type="tel" id="phone" placeholder="06-XXXXXXX" required>
+
+        <label>المدة:</label>
+        <select id="duration">
+          <option value="">اختيار المدة</option>
+          <option value="أسبوع">أسبوع</option>
+          <option value="شهر">شهر</option>
+          <option value="4 أشهر">4 أشهر</option>
+        </select>
+
+        <button type="submit">إرسال التسجيل عبر واتساب</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 <span>Ecole Royal</span> | جميع الحقوق محفوظة
+  </footer>
+
+  <script>
+    const popup = document.getElementById('popup');
+    const durationSelect = document.getElementById('duration');
+
+    function openForm(duration) {
+      popup.classList.add('active');
+      durationSelect.value = duration;
+    }
+
+    function closeForm() {
+      popup.classList.remove('active');
+    }
+
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const duration = document.getElementById('duration').value;
+
+      const whatsappNumber = "213664142521"; // ← بدليه برقمك الحقيقي بصيغة دولية
+
+      const message = `مرحباً 👋\nأرغب في التسجيل في دورة الحلاقة النسائية💄\n\nالاسم: ${name}\nرقم الهاتف: ${phone}\nالمدة: ${duration}`;
+      const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+      window.open(whatsappUrl, '_blank');
+      closeForm();
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
